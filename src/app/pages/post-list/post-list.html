@@ -1,0 +1,14 @@
+<h2>Lista de posts</h2>
+
+<!--Añadir un botón de crear nuevo post-->
+<a routerLink="/posts/new">+ Nuevo post</a>
+<!--Recorremos la lista por id, si está vacía, mostrará el mensaje del empty-->
+<ul>
+    @for (p of posts$ | async; track p.id) {
+        <li>
+            <a [routerLink]="['/posts', p.id]"> {{ p. title}}</a>
+        </li>
+    } @empty {
+        <li>No hay posts</li>
+    }
+</ul>
